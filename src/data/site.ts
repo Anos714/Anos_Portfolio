@@ -17,7 +17,22 @@ export const site = {
 /** Latest resume PDF hosted with the site, embedded on /resume. */
 export const resumeUrl = "/resume/rahul-sain-resume.pdf";
 
-export const socials = [
+export type Social = {
+  label: string;
+  href: string;
+  /**
+   * Local screenshot used for the hover preview instead of a live one.
+   * LinkedIn serves a login wall to screenshot bots, so its preview is static.
+   */
+  image?: string;
+  preview: {
+    title: string;
+    domain: string;
+    icon: string;
+  };
+};
+
+export const socials: Social[] = [
   {
     label: "X / Twitter",
     href: "https://x.com/RahulSain714",
@@ -30,6 +45,7 @@ export const socials = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/rahulxcode/",
+    image: "/previews/linkedin.png",
     preview: {
       title: "Rahul Sain — Full Stack Developer",
       domain: "linkedin.com",
