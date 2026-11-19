@@ -1,13 +1,29 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { site, socials } from "@/data/site";
+import { site, socials, type Social } from "@/data/site";
 import { LinkPreview } from "../LinkPreview";
 import { DottedLink } from "../DottedLink";
 import { VisitorCount } from "../VisitorCount";
 import { CommandHint } from "../CommandPalette";
 
 const linkOf = (label: string) => socials.find((x) => x.label === label);
+
+/**
+ * Hover preview for a social link. Falls back to the live screenshot API
+ * unless the social ships its own local image (LinkedIn blocks bots with a
+ * login wall, so its preview is a static screenshot).
+ */
+function SocialPreview({ social }: { social: Social }) {
+  if (social.image) {
+    return (
+      <LinkPreview url={social.href} isStatic imageSrc={social.image}>
+        {social.label}
+      </LinkPreview>
+    );
+  }
+  return <LinkPreview url={social.href}>{social.label}</LinkPreview>;
+}
 
 const container: Variants = {
   hidden: {},
@@ -51,7 +67,7 @@ export function HeroSection() {
           with Next.js, React, Node.js, Bun, and TypeScript. I share what I
           ship on{" "}
           {x && <LinkPreview url={x.href}>{x.label}</LinkPreview>} and{" "}
-          {li && <LinkPreview url={li.href}>{li.label}</LinkPreview>}.
+          {li && <SocialPreview social={li} />}.
         </motion.p>
 
         <motion.p
@@ -91,7 +107,7 @@ export function HeroSection() {
           <span className="mr-1 text-foreground/50">Also find me on</span>
           {gh && <LinkPreview url={gh.href}>{gh.label}</LinkPreview>}
           <span className="text-foreground/30">·</span>
-          {li && <LinkPreview url={li.href}>{li.label}</LinkPreview>}
+          {li && <SocialPreview social={li} />}
           <span className="text-foreground/30">·</span>
           {x && <LinkPreview url={x.href}>{x.label}</LinkPreview>}
           <span className="text-foreground/30">·</span>
