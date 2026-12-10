@@ -75,7 +75,7 @@ export function HeroSection() {
           className="leading-relaxed text-foreground/80"
         >
           Recent work includes{" "}
-          <span className="font-medium text-foreground">stackit</span> (343
+          <span className="font-medium text-foreground">stackit</span> (1k+
           weekly npm downloads),{" "}
           <span className="font-medium text-foreground">Kilosmith</span> (15+
           users), Xcel, and Inkwell. Browse my{" "}
