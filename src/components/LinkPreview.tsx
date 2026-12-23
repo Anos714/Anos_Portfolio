@@ -1,6 +1,7 @@
 "use client";
 
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
+import Image from "next/image";
 import { encode } from "qss";
 import React from "react";
 import {
@@ -11,24 +12,6 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import { DottedUnderline } from "./DottedUnderline";
-
-let clientHydrated = false;
-
-function subscribeClientHydrated(callback: () => void) {
-  clientHydrated = true;
-  callback();
-  return () => {
-    clientHydrated = false;
-  };
-}
-
-function getClientHydrationSnapshot() {
-  return clientHydrated;
-}
-
-function getServerSnapshot() {
-  return false;
-}
 
 type LinkPreviewProps = {
   children: React.ReactNode;
@@ -71,11 +54,6 @@ export const LinkPreview = ({
   }
 
   const [isOpen, setOpen] = React.useState(false);
-  const isMounted = React.useSyncExternalStore(
-    subscribeClientHydrated,
-    getClientHydrationSnapshot,
-    getServerSnapshot,
-  );
 
   const springConfig = { stiffness: 100, damping: 15 };
   const x = useMotionValue(0);
@@ -92,12 +70,6 @@ export const LinkPreview = ({
 
   return (
     <>
-      {isMounted ? (
-        <span className="hidden">
-          <img src={src} width={width} height={height} alt="hidden image" />
-        </span>
-      ) : null}
-
       <HoverCardPrimitive.Root
         openDelay={50}
         closeDelay={100}
@@ -152,12 +124,13 @@ export const LinkPreview = ({
                     className="block rounded-xl border-2 border-transparent bg-white p-1 hover:border-neutral-200 dark:bg-neutral-900 dark:hover:border-neutral-700"
                     style={{ fontSize: 0 }}
                   >
-                    <img
+                    <Image
                       src={isStatic ? imageSrc : src}
                       width={width}
                       height={height}
+                      unoptimized
                       className="rounded-lg"
-                      alt="preview image"
+                      alt=""
                     />
                   </a>
                 </motion.div>

@@ -20,6 +20,7 @@ export async function fetchBlogs(): Promise<Blog[]> {
   try {
     const res = await fetch("https://inkwell-rca7.onrender.com/api/v1/blogs", {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
       console.warn(`[blogs] upstream responded with status ${res.status}`);

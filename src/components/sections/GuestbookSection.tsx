@@ -13,11 +13,29 @@ import {
 } from "@/data/guestbook";
 
 export async function GuestbookSection() {
-  const [session, entries, stats] = await Promise.all([
-    auth.api.getSession({ headers: await headers() }),
-    getRecentGuestbookEntries(3),
-    getGuestbookStats(),
-  ]);
+  const reqHeaders = await headers();
+  let session: Awaited<ReturnType<typeof auth.api.getSession>> = null;
+  let entries: Awaited<ReturnType<typeof getRecentGuestbookEntries>> = [];
+  let stats = { count: 0, average: 0 };
+
+  try {
+    [session, entries, stats] = await Promise.all([
+      auth.api.getSession({ headers: reqHeaders }).catch((err) => {
+        console.warn("[guestbook] session lookup failed:", err);
+        return null;
+      }),
+      getRecentGuestbookEntries(3).catch((err) => {
+        console.warn("[guestbook] recent entries lookup failed:", err);
+        return [];
+      }),
+      getGuestbookStats().catch((err) => {
+        console.warn("[guestbook] stats lookup failed:", err);
+        return { count: 0, average: 0 };
+      }),
+    ]);
+  } catch (err) {
+    console.warn("[guestbook] section load failed:", err);
+  }
 
   const user = session?.user
     ? {
@@ -28,7 +46,10 @@ export async function GuestbookSection() {
     : null;
 
   const existingEntry = session?.user
-    ? await getGuestbookEntryByUser(session.user.id)
+    ? await getGuestbookEntryByUser(session.user.id).catch((err) => {
+        console.warn("[guestbook] existing entry lookup failed:", err);
+        return null;
+      })
     : null;
 
   return (

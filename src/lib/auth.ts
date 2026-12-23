@@ -12,15 +12,15 @@ import {
 // Single source of truth for the auth base URL (public so the client can read
 // it too). Falls back to the canonical site URL, then localhost for dev.
 const baseURL =
-  process.env.NEXT_PUBLIC_BETTER_AUTH_URL ??
-  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
   "http://localhost:3000";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 if (!googleClientId || !googleClientSecret) {
-  throw new Error(
-    "Missing GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET environment variables — Google sign-in cannot initialize.",
+  console.warn(
+    "[auth] Missing GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET — Google sign-in is disabled until configured.",
   );
 }
 
@@ -33,12 +33,15 @@ export const auth = betterAuth({
   }),
   // Google OAuth only — no email/password accounts.
   emailAndPassword: { enabled: false },
-  socialProviders: {
-    google: {
-      clientId: googleClientId,
-      clientSecret: googleClientSecret,
-    },
-  },
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+          },
+        }
+      : {},
   plugins: [nextCookies()],
   // Google-only: no email/password accounts, no self-service email or account
   // deletion endpoints exposed.

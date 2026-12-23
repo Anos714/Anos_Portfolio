@@ -31,11 +31,35 @@ export default async function GuestbookPage({
   const { page: rawPage } = await searchParams;
   const page = Math.max(1, Number(rawPage) || 1);
 
-  const [session, { entries, total }, stats] = await Promise.all([
-    auth.api.getSession({ headers: await headers() }),
-    getGuestbookEntries({ page }),
-    getGuestbookStats(),
-  ]);
+  const reqHeaders = await headers();
+  let session: Awaited<ReturnType<typeof auth.api.getSession>> = null;
+  let entriesData: Awaited<ReturnType<typeof getGuestbookEntries>> = {
+    entries: [],
+    total: 0,
+    totalPages: 1,
+  };
+  let stats = { count: 0, average: 0 };
+
+  try {
+    [session, entriesData, stats] = await Promise.all([
+      auth.api.getSession({ headers: reqHeaders }).catch((err) => {
+        console.warn("[guestbook] session lookup failed:", err);
+        return null;
+      }),
+      getGuestbookEntries({ page }).catch((err) => {
+        console.warn("[guestbook] entries lookup failed:", err);
+        return { entries: [], total: 0, totalPages: 1 };
+      }),
+      getGuestbookStats().catch((err) => {
+        console.warn("[guestbook] stats lookup failed:", err);
+        return { count: 0, average: 0 };
+      }),
+    ]);
+  } catch (err) {
+    console.warn("[guestbook] page load failed:", err);
+  }
+
+  const { entries, total } = entriesData;
 
   const user = session?.user
     ? {
@@ -48,7 +72,10 @@ export default async function GuestbookPage({
   // So a returning visitor sees their existing rating/comment and an
   // "Update your rating" button — not a blank 0-star "post" form.
   const existingEntry = session?.user
-    ? await getGuestbookEntryByUser(session.user.id)
+    ? await getGuestbookEntryByUser(session.user.id).catch((err) => {
+        console.warn("[guestbook] existing entry lookup failed:", err);
+        return null;
+      })
     : null;
 
   return (

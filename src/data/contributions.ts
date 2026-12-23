@@ -73,6 +73,7 @@ export async function getContributions(): Promise<ContributionWeek[] | null> {
         variables: { login: GITHUB_USERNAME },
       }),
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
       console.warn(`[contributions] GitHub API responded ${res.status}`);

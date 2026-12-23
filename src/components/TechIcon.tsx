@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTech } from "@/data/tech";
 
 export function TechIcon({
@@ -9,10 +10,13 @@ export function TechIcon({
 }) {
   const tech = getTech(name);
   return (
-    <img
+    <Image
       src={tech.icon}
       alt={tech.name}
       title={tech.name}
+      width={16}
+      height={16}
+      unoptimized
       className={`${className} dark:invert`}
     />
   );
