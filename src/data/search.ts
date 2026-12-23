@@ -59,7 +59,7 @@ const pageKeywords: Record<string, string> = {
   "/projects": "case studies portfolio things i built",
   "/tools": "utilities experiments apps",
   "/work": "experience job freelance career skills tech stack",
-  "/blogs": "articles writing posts inkwell read",
+  "/blogs": "articles writing posts blog read devops docker linux",
   "/guestbook": "sign comments messages visitors",
   "/inspiration": "people i follow heroes respect",
   "/resume": "cv curriculum vitae pdf hire download",
@@ -206,16 +206,16 @@ const index: SearchItem[] = [
   ...actionItems,
 ];
 
-/** Turn the blog feed into palette entries (fetched once, client side). */
+/** Turn local blog posts into command palette entries. */
 export function blogSearchItems(posts: Blog[]): SearchItem[] {
   return posts.map((post) => ({
     group: "Blogs" as const,
     title: post.title,
-    detail: [post.date, "inkwell blogs"].filter(Boolean).join(" · "),
-    hint: "read ↗",
+    detail: [post.date, `${post.readTime} min read`].filter(Boolean).join(" · "),
+    hint: "read →",
     href: blogUrl(post.slug),
-    external: true,
-    keywords: `blog article post writing read inkwell ${post.title}`,
+    external: false,
+    keywords: `blog article post writing read ${post.title} ${post.subtitle} ${post.tags.join(" ")}`,
   }));
 }
 

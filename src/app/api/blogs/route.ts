@@ -1,18 +1,14 @@
 import { NextResponse } from "next/server";
-import { fetchBlogs } from "@/data/blogs";
+import { getAllBlogs } from "@/data/blogs";
 
 /**
- * Lightweight blog index for the command palette. The upstream feed is
- * already cached for an hour, so this stays cheap and never blocks a page
- * render.
+ * Lightweight local blog index for the command palette.
  */
-export const revalidate = 3600;
-
-export async function GET() {
-  const posts = await fetchBlogs();
+export function GET() {
+  const posts = getAllBlogs();
   return NextResponse.json(posts, {
     headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
     },
   });
 }

@@ -1,57 +1,83 @@
-export type Blog = {
-  title: string;
+import { post as fafoLearning } from "./blog-posts/fafo-learning";
+import { post as devopsNetworking } from "./blog-posts/devops-networking";
+import { post as chmod777Linux } from "./blog-posts/chmod-777-linux";
+import { post as learnedHtmlCssJs } from "./blog-posts/learned-html-css-js-three-times";
+import { post as dockerIsNotAVm } from "./blog-posts/docker-is-not-a-vm";
+import { post as fromRestToMcp } from "./blog-posts/from-rest-to-mcp";
+
+export type BlogHeading = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};
+
+export type BlogPost = {
   slug: string;
-  date: string;
-};
-
-type ApiBlog = {
   title: string;
-  slug?: string;
-  createdAt?: string;
+  subtitle: string;
+  date: string;
+  dateISO: string;
+  year: string;
+  readTime: number;
+  tags: string[];
+  coverImage: string | null;
+  coverAlt: string;
+  mediumUrl: string;
+  headings: BlogHeading[];
+  html: string;
 };
 
-const BLOG_BASE_URL = "https://inkwell-blogs.pages.dev/blogs";
+export type Blog = Omit<BlogPost, "html" | "headings">;
 
-export function blogUrl(slug: string) {
-  return `${BLOG_BASE_URL}/${slug}`;
+const ALL_POSTS: BlogPost[] = [
+  dockerIsNotAVm,
+  learnedHtmlCssJs,
+  chmod777Linux,
+  devopsNetworking,
+  fafoLearning,
+  fromRestToMcp,
+].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+
+export function blogUrl(slug: string): string {
+  return `/blogs/${slug}`;
 }
 
-export async function fetchBlogs(): Promise<Blog[]> {
-  try {
-    const res = await fetch("https://inkwell-rca7.onrender.com/api/v1/blogs", {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) {
-      console.warn(`[blogs] upstream responded with status ${res.status}`);
-      return [];
-    }
-    const json: unknown = await res.json();
-    const data: ApiBlog[] = Array.isArray(
-      (json as { data?: unknown } | null)?.data,
-    )
-      ? ((json as { data: ApiBlog[] }).data ?? [])
-      : [];
+export function getAllBlogs(): Blog[] {
+  return ALL_POSTS.map(({ html, headings, ...summary }) => {
+    void html;
+    void headings;
+    return summary;
+  });
+}
 
-    // Skip malformed rows: an empty slug previously produced dead `href="#"`
-    // links and duplicate React keys downstream.
-    const posts: Blog[] = [];
-    for (const b of data) {
-      if (typeof b.title !== "string" || b.title.length === 0) continue;
-      if (typeof b.slug !== "string" || b.slug.length === 0) continue;
-      let date = "";
-      if (b.createdAt) {
-        const time = new Date(b.createdAt).getTime();
-        // Guard Invalid Date — getUTCFullYear() on it would render "NaN".
-        if (!Number.isNaN(time)) {
-          date = new Date(time).getUTCFullYear().toString();
-        }
-      }
-      posts.push({ title: b.title, slug: b.slug, date });
-    }
-    return posts;
-  } catch (err) {
-    console.warn("[blogs] fetch failed:", err);
-    return [];
-  }
+export function getAllBlogSlugs(): string[] {
+  return ALL_POSTS.map((post) => post.slug);
+}
+
+export function getBlogBySlug(slug: string): BlogPost | null {
+  return ALL_POSTS.find((post) => post.slug === slug) ?? null;
+}
+
+export function getRelatedBlogs(currentSlug: string, limit = 3): Blog[] {
+  const current = getBlogBySlug(currentSlug);
+  const currentTags = new Set(current?.tags ?? []);
+
+  return ALL_POSTS.filter((post) => post.slug !== currentSlug)
+    .map((post) => {
+      const overlap = post.tags.reduce(
+        (count, tag) => count + (currentTags.has(tag) ? 1 : 0),
+        0,
+      );
+      return { post, overlap };
+    })
+    .sort(
+      (a, b) =>
+        b.overlap - a.overlap || b.post.dateISO.localeCompare(a.post.dateISO),
+    )
+    .slice(0, limit)
+    .map(({ post: { html, headings, ...summary } }) => {
+      void html;
+      void headings;
+      return summary;
+    });
 }
