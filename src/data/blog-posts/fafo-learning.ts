@@ -13,8 +13,8 @@ export const post: BlogPost = {
     "programming",
     "software-development"
   ],
-  "coverImage": null,
-  "coverAlt": "Everyone Told You to FAFO. Nobody Told You How to Fuck Around Properly.",
+  "coverImage": "/blogs/fafo-learning/img-1.png",
+  "coverAlt": "FAFO — nobody told you how",
   "mediumUrl": "https://medium.com/@rahulxcode/everyone-told-you-to-fafo-nobody-told-you-how-to-fuck-around-properly-74763239ee49",
   "headings": [
     {

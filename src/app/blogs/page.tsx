@@ -1,17 +1,16 @@
 import { Navbar } from "@/components/Navbar";
 import { DottedDivider } from "@/components/DottedDivider";
-import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
-import { BlogSearch } from "@/components/blog/BlogSearch";
+import { BlogFeed } from "@/components/blog/BlogFeed";
 import { getAllBlogs } from "@/data/blogs";
 import { DottedLink } from "@/components/DottedLink";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blogs",
+  title: "Blog",
   description:
-    "Articles and writing by Rahul Sain on DevOps, Linux, Docker, networking, AI engineering, and software development.",
+    "Thoughts, tutorials, and insights on engineering and programming.",
   alternates: { canonical: "/blogs" },
 };
 
@@ -22,18 +21,22 @@ export default function BlogsPage() {
     <>
       <Navbar />
       <main>
-        <div className="mx-auto max-w-2xl px-4 pb-10">
-          <div className="pt-4">
-            <Reveal>
-              <SectionHeading>All Blogs</SectionHeading>
-            </Reveal>
-          </div>
+        <div className="mx-auto max-w-2xl px-4 pb-16 pt-8">
+          <Reveal>
+            <header className="mb-8 space-y-2">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Blog
+              </h1>
+              <p className="text-base text-foreground/55">
+                Thoughts, tutorials, and insights on engineering and
+                programming.
+              </p>
+            </header>
+          </Reveal>
 
-          <div className="mt-6">
-            <BlogSearch posts={posts} />
-          </div>
+          <BlogFeed posts={posts} />
 
-          <div className="my-10 w-full shrink-0">
+          <div className="my-12 w-full shrink-0">
             <DottedDivider />
           </div>
 
