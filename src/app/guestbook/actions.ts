@@ -9,6 +9,8 @@ import { guestbook } from "@/db/schema";
 
 const MAX_COMMENT_LENGTH = 500;
 const RATE_LIMIT_MS = 60_000;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Best-effort, in-memory per-user throttle. A single server instance is the
 // common deployment for a portfolio; this stops rapid double-posts.
@@ -70,7 +72,6 @@ export async function postEntry(
       comment,
     };
   }
-  trackPost(session.user.id, now);
 
   try {
     // One row per user: posting again updates the existing entry.
@@ -104,6 +105,8 @@ export async function postEntry(
     };
   }
 
+  trackPost(session.user.id, now);
+
   // Refresh only guestbook-tagged reads so the new entry is visible right away
   // (read-your-own-writes). revalidatePath("/") would also purge the external
   // blog fetch, blocking this response until that slow request finishes.
@@ -122,8 +125,8 @@ export async function deleteEntry(
   }
 
   const id = String(formData.get("id") ?? "").trim();
-  if (!id) {
-    return { error: "Missing entry id. Please try again." };
+  if (!id || !UUID_RE.test(id)) {
+    return { error: "Invalid entry id. Please try again." };
   }
 
   // Ownership check in the WHERE clause — a user can only ever delete their own

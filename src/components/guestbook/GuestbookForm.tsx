@@ -44,6 +44,7 @@ export function GuestbookForm({
 }) {
   const [rating, setRating] = useState<number>(existingEntry?.rating ?? 0);
   const [comment, setComment] = useState<string>(existingEntry?.comment ?? "");
+  const [authError, setAuthError] = useState<string | null>(null);
   const [state, formAction, isPending] = useActionState<
     EntryFormState,
     FormData
@@ -58,17 +59,27 @@ export function GuestbookForm({
         </p>
         <button
           type="button"
-          onClick={() =>
-            signIn.social({
-              provider: "google",
-              callbackURL,
-            })
-          }
+          onClick={async () => {
+            setAuthError(null);
+            try {
+              await signIn.social({
+                provider: "google",
+                callbackURL,
+              });
+            } catch {
+              setAuthError("Unable to start Google sign-in. Please try again.");
+            }
+          }}
           className="inline-flex w-fit items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
         >
           <GoogleIcon />
           Continue with Google
         </button>
+        {authError && (
+          <p role="alert" className="text-xs text-foreground/70">
+            {authError}
+          </p>
+        )}
       </div>
     );
   }
@@ -104,7 +115,14 @@ export function GuestbookForm({
         </div>
         <button
           type="button"
-          onClick={() => signOutAction()}
+          onClick={async () => {
+            setAuthError(null);
+            try {
+              await signOutAction();
+            } catch {
+              setAuthError("Unable to sign out. Please try again.");
+            }
+          }}
           className="ml-auto text-xs text-foreground/40 transition-colors hover:text-foreground"
         >
           Sign out
@@ -146,14 +164,14 @@ export function GuestbookForm({
       {/* Hidden rating value — submitted with the FormData. */}
       <input type="hidden" name="rating" value={rating} />
 
-      {state.error && (
+      {(state.error || authError) && (
         <motion.p
           role="alert"
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-sm text-foreground/70"
         >
-          {state.error}
+          {state.error || authError}
         </motion.p>
       )}
 
