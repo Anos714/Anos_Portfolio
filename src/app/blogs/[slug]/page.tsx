@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { ShareButton } from "@/components/blog/ShareButton";
 import { FloatingToc } from "@/components/blog/FloatingToc";
+import { UtterancesComments } from "@/components/blog/UtterancesComments";
 import {
   blogUrl,
   getAllBlogSlugs,
@@ -145,6 +146,8 @@ export default async function BlogPostPage({
 
           <ArticleBody html={post.html} />
         </article>
+
+        <UtterancesComments />
 
         {related.length > 0 && (
           <section
