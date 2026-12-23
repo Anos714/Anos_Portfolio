@@ -13,7 +13,10 @@ const API_URL = "https://dummyjson.com/quotes/random";
  */
 export async function getLiveQuote(): Promise<Quote | null> {
   try {
-    const res = await fetch(API_URL, { next: { revalidate: 3600 } });
+    const res = await fetch(API_URL, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) return null;
 
     const data: { quote?: string; author?: string } = await res.json();
