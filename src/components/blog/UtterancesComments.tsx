@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const REPO = "Anos714/Anos_Portfolio";
 const UTTERANCES_ORIGIN = "https://utteranc.es";
+const SESSION_KEY = "utterances-session";
 
 function getTheme() {
   return document.documentElement.classList.contains("dark")
@@ -11,7 +12,38 @@ function getTheme() {
     : "github-light";
 }
 
-function buildIframeSrc(pathname: string, theme: string): string {
+/**
+ * Mirror utteranc.es/client.js OAuth handoff:
+ * after GitHub sign-in, utteranc.es redirects back with `?utterances=<token>`.
+ * We persist it in localStorage, strip it from the URL, and forward it to the
+ * iframe as the `session` query param so the user stays signed in.
+ */
+function readAndPersistSession(): string {
+  const url = new URL(window.location.href);
+  const token = url.searchParams.get("utterances");
+  if (token) {
+    try {
+      window.localStorage.setItem(SESSION_KEY, token);
+    } catch {
+      // Ignore storage errors (private mode / blocked storage).
+    }
+    url.searchParams.delete("utterances");
+    window.history.replaceState(null, document.title, url.toString());
+    return token;
+  }
+
+  try {
+    return window.localStorage.getItem(SESSION_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function buildIframeSrc(
+  pathname: string,
+  theme: string,
+  session: string,
+): string {
   const params = new URLSearchParams({
     repo: REPO,
     "issue-term": "pathname",
@@ -31,6 +63,10 @@ function buildIframeSrc(pathname: string, theme: string): string {
         ?.content ?? document.title,
   });
 
+  if (session) {
+    params.set("session", session);
+  }
+
   return `${UTTERANCES_ORIGIN}/utterances.html?${params.toString()}`;
 }
 
@@ -39,13 +75,13 @@ export function UtterancesComments() {
   const [src, setSrc] = useState<string | null>(null);
   const [height, setHeight] = useState<number>(220);
 
-  // Build iframe URL on the client so we never rely on utteranc.es/client.js's
-  // `document.currentScript.insertAdjacentHTML`, which throws
-  // NoModificationAllowedError under React StrictMode double-mounts.
+  // Build iframe URL on the client so we avoid utteranc.es/client.js's
+  // `document.currentScript.insertAdjacentHTML` StrictMode crash while still
+  // completing the OAuth `?utterances=<token>` session handoff.
   useEffect(() => {
-    const pathname = window.location.pathname;
     const rafId = window.requestAnimationFrame(() => {
-      setSrc(buildIframeSrc(pathname, getTheme()));
+      const session = readAndPersistSession();
+      setSrc(buildIframeSrc(window.location.pathname, getTheme(), session));
     });
 
     const onMessage = (event: MessageEvent) => {
