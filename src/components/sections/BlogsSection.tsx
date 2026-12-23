@@ -2,10 +2,10 @@ import { SectionHeading } from "../SectionHeading";
 import { Reveal } from "../Reveal";
 import { BlogsList } from "../blog/BlogsList";
 import { SeeMoreLink } from "../SeeMoreLink";
-import { fetchBlogs } from "@/data/blogs";
+import { getAllBlogs } from "@/data/blogs";
 
-export async function BlogsSection() {
-  const posts = await fetchBlogs();
+export function BlogsSection() {
+  const posts = getAllBlogs().slice(0, 4);
 
   return (
     <section id="blogs" className="flex scroll-mt-24 flex-col gap-4">

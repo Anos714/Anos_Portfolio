@@ -11,7 +11,12 @@ export function BlogSearch({ posts }: { posts: Blog[] }) {
 
   const filtered = useMemo(() => {
     if (!deferred) return posts;
-    return posts.filter((p) => p.title.toLowerCase().includes(deferred));
+    return posts.filter(
+      (p) =>
+        p.title.toLowerCase().includes(deferred) ||
+        p.subtitle.toLowerCase().includes(deferred) ||
+        p.tags.some((t) => t.toLowerCase().includes(deferred)),
+    );
   }, [deferred, posts]);
 
   const hasQuery = deferred.length > 0;
@@ -41,7 +46,7 @@ export function BlogSearch({ posts }: { posts: Blog[] }) {
       )}
 
       {filtered.length > 0 ? (
-        <BlogsList posts={filtered} />
+        <BlogsList posts={filtered} detailed />
       ) : (
         <p className="text-sm text-foreground/50">
           No posts match “{query.trim()}”. Try a different keyword.

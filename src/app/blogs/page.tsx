@@ -3,7 +3,7 @@ import { DottedDivider } from "@/components/DottedDivider";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { BlogSearch } from "@/components/blog/BlogSearch";
-import { fetchBlogs } from "@/data/blogs";
+import { getAllBlogs } from "@/data/blogs";
 import { DottedLink } from "@/components/DottedLink";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
@@ -11,12 +11,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Blogs",
   description:
-    "Articles and writing by Rahul Sain on full-stack development, AI-powered SaaS, and software engineering.",
+    "Articles and writing by Rahul Sain on DevOps, Linux, Docker, networking, AI engineering, and software development.",
   alternates: { canonical: "/blogs" },
 };
 
-export default async function BlogsPage() {
-  const posts = await fetchBlogs();
+export default function BlogsPage() {
+  const posts = getAllBlogs();
 
   return (
     <>

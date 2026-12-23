@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { cn, formatRelativeTime, getInitials } from "./utils";
-import { blogUrl } from "@/data/blogs";
+import { blogUrl, getAllBlogs, getBlogBySlug, getRelatedBlogs } from "@/data/blogs";
 import { formatContributionDate } from "@/data/contributions";
 
 describe("cn", () => {
@@ -40,12 +40,26 @@ describe("formatRelativeTime", () => {
   });
 });
 
-describe("blogUrl", () => {
-  test("builds full blog URL from slug", () => {
-    assert.equal(
-      blogUrl("hello-world"),
-      "https://inkwell-blogs.pages.dev/blogs/hello-world",
-    );
+describe("local blogs", () => {
+  test("builds internal blog URL from slug", () => {
+    assert.equal(blogUrl("fafo-learning"), "/blogs/fafo-learning");
+  });
+
+  test("contains exactly the 6 curated posts", () => {
+    const posts = getAllBlogs();
+    assert.equal(posts.length, 6);
+    assert.ok(posts.every((p) => p.slug && p.title && p.dateISO));
+  });
+
+  test("looks up posts and returns up to 3 related posts excluding self", () => {
+    const post = getBlogBySlug("docker-is-not-a-vm");
+    assert.ok(post);
+    assert.ok(post.html.length > 0);
+    assert.ok(post.headings.length > 0);
+
+    const related = getRelatedBlogs("docker-is-not-a-vm", 3);
+    assert.equal(related.length, 3);
+    assert.ok(related.every((r) => r.slug !== "docker-is-not-a-vm"));
   });
 });
 
