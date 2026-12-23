@@ -130,8 +130,14 @@ export function UtterancesComments() {
             src={src}
             title="Comments"
             scrolling="no"
-            style={{ height: `${height}px` }}
-            className="w-full border-0"
+            style={{ height: `${height}px`, colorScheme: "normal" }}
+            onLoad={() => {
+              iframeRef.current?.contentWindow?.postMessage(
+                { type: "set-theme", theme: getTheme() },
+                UTTERANCES_ORIGIN,
+              );
+            }}
+            className="w-full border-0 bg-transparent"
           />
         )}
       </div>
