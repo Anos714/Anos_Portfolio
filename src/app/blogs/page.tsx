@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blogs",
   description:
     "Thoughts, tutorials, and insights on engineering and programming.",
   alternates: { canonical: "/blogs" },
@@ -25,7 +25,7 @@ export default function BlogsPage() {
           <Reveal>
             <header className="mb-8 space-y-2">
               <h1 className="font-mono text-sm font-light uppercase tracking-wide text-foreground/40">
-                Blog
+                Blogs
               </h1>
               <p className="text-base text-foreground/55">
                 Thoughts, tutorials, and insights on engineering and
