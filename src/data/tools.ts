@@ -9,6 +9,14 @@ export type Tool = {
 
 export const tools: Tool[] = [
   {
+    title: "betterX",
+    year: "2026",
+    tech: ["JavaScript", "Manifest V3", "Chrome Extension", "Shadow DOM"],
+    description:
+      "Views for X (Unofficial) — Restore native post view counts before Grok with zero extra requests, local-first and privacy-first.",
+    github: "https://github.com/Anos714/betterX",
+  },
+  {
     title: "clockit",
     year: "2026",
     tech: ["Rust", "Tauri", "React", "COSMIC"],

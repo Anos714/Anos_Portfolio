@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Developer Tools",
   description:
-    "Open-source developer tools by Rahul Sain — clockit, a Rust + Tauri focus timer for COSMIC, and LeafNode, a Go terminal todo system.",
+    "Open-source developer tools by Rahul Sain — betterX, a Chrome extension that restores native X view counts; clockit, a Rust + Tauri focus timer for COSMIC; and LeafNode, a Go terminal todo system.",
   alternates: { canonical: "/tools" },
 };
 
