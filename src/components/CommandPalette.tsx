@@ -207,13 +207,13 @@ export function CommandTrigger({ className = "" }: { className?: string }) {
       onClick={open}
       aria-label="Open command menu"
       className={cn(
-        "inline-flex items-center gap-2 rounded-full bg-neutral-50/80 py-1.5 pl-2.5 pr-1.5 text-foreground/60 shadow-sm ring-1 ring-neutral-200/80 backdrop-blur transition-all duration-200 hover:text-foreground hover:ring-neutral-300 dark:bg-neutral-900/80 dark:ring-neutral-800/80 dark:hover:ring-neutral-700",
+        "inline-flex items-center gap-2 rounded-full bg-neutral-50/80 p-2 text-foreground/60 shadow-sm ring-1 ring-neutral-200/80 backdrop-blur transition-all duration-200 hover:text-foreground hover:ring-neutral-300 sm:py-1.5 sm:pl-2.5 sm:pr-1.5 dark:bg-neutral-900/80 dark:ring-neutral-800/80 dark:hover:ring-neutral-700",
         className,
       )}
     >
       <SearchIcon className="size-3.5" />
       <span className="hidden text-xs font-medium sm:inline">Search</span>
-      <span className="flex items-center gap-1">
+      <span className="hidden items-center gap-1 sm:flex">
         <ModKeyChip />
         <Kbd>K</Kbd>
       </span>

@@ -5,8 +5,8 @@ import { TechIcon } from "./TechIcon";
 export function ExperienceItem({ experience }: { experience: Experience }) {
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <div className="transition-transform duration-300 hover:-rotate-6 hover:scale-110">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="shrink-0 transition-transform duration-300 hover:-rotate-6 hover:scale-110">
           <IconBadge name={experience.roleIcon} />
         </div>
         <p className="font-medium text-foreground">{experience.role}</p>

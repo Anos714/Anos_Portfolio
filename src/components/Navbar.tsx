@@ -20,34 +20,40 @@ export function Navbar() {
 
   return (
     <motion.nav
-      className="relative mx-auto flex w-full max-w-2xl flex-col items-start gap-4 px-4 pt-4 md:pt-8"
+      className="mx-auto flex w-full max-w-2xl flex-col items-start gap-4 px-4 pt-4 md:pt-8"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="absolute right-4 top-4 flex items-center gap-2 md:top-8">
-        <CommandTrigger />
-        <ThemeToggle />
-      </div>
+      <div className="flex w-full items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Link
+            href="/"
+            aria-label="Go to home page"
+            className="shrink-0 rounded-md"
+          >
+            <motion.img
+              src="/logo.jpeg"
+              alt={`${site.name} logo`}
+              className="aspect-square size-8 shrink-0 rounded-md object-cover shadow-md"
+              whileHover={{ scale: 1.1, rotate: -4 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            />
+          </Link>
+          <h1 className="min-w-0 text-xl font-medium tracking-tight text-foreground md:text-2xl">
+            {site.name}
+            <span className="font-normal text-foreground/50"> aka </span>
+            <span className="font-normal italic text-foreground">
+              <Typewriter />
+            </span>
+          </h1>
+        </div>
 
-      <div className="flex items-center gap-2 pr-32 sm:pr-44">
-        <Link href="/" aria-label="Go to home page" className="rounded-md">
-          <motion.img
-            src="/logo.jpeg"
-            alt={`${site.name} logo`}
-            className="aspect-square size-8 rounded-md object-cover shadow-md"
-            whileHover={{ scale: 1.1, rotate: -4 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 400, damping: 15 }}
-          />
-        </Link>
-        <h1 className="text-xl font-medium tracking-tight text-foreground md:text-2xl">
-          {site.name}
-          <span className="font-normal text-foreground/50"> aka </span>
-          <span className="font-normal italic text-foreground">
-            <Typewriter />
-          </span>
-        </h1>
+        <div className="flex shrink-0 items-center gap-2">
+          <CommandTrigger />
+          <ThemeToggle />
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

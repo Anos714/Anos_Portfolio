@@ -146,7 +146,7 @@ export function ContributionsGraph({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] text-foreground/40">Less</span>
           {(Object.keys(LEVEL_BG) as unknown as (0 | 1 | 2 | 3 | 4)[]).map(
