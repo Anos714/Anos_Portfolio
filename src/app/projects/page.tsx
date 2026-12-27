@@ -1,8 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { DottedDivider } from "@/components/DottedDivider";
-import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
-import { ProjectCard } from "@/components/project/ProjectCard";
+import { ProjectsFeed } from "@/components/project/ProjectsFeed";
 import { projects } from "@/data/projects";
 import { SeeMoreLink } from "@/components/SeeMoreLink";
 import { DottedLink } from "@/components/DottedLink";
@@ -21,30 +20,27 @@ export default function ProjectsPage() {
     <>
       <Navbar />
       <main>
-        <div className="mx-auto max-w-2xl px-4 pb-10">
-          <div className="pt-4">
-            <Reveal>
-              <SectionHeading>All Projects</SectionHeading>
-            </Reveal>
-          </div>
+        <div className="mx-auto max-w-2xl px-4 pb-16 pt-8">
+          <Reveal>
+            <header className="mb-8 space-y-2">
+              <h1 className="font-mono text-sm font-light uppercase tracking-wide text-foreground/40">
+                Projects
+              </h1>
+              <p className="text-base text-foreground/55">
+                AI-powered SaaS, developer tools, and full-stack apps built end
+                to end.
+              </p>
+            </header>
+          </Reveal>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {projects.map((project, i) => (
-              <Reveal key={project.title} delay={i * 0.06}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
+          <ProjectsFeed projects={projects} showFilters />
 
-          <div className="my-10 w-full shrink-0">
+          <div className="my-12 w-full shrink-0">
             <DottedDivider />
           </div>
 
           <Reveal>
-            <SeeMoreLink
-              href="/tools"
-              label="Developer tools & OSS work"
-            />
+            <SeeMoreLink href="/tools" label="Developer tools & OSS work" />
           </Reveal>
 
           <div className="my-10 w-full shrink-0">
