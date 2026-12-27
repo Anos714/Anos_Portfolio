@@ -45,9 +45,9 @@ describe("local blogs", () => {
     assert.equal(blogUrl("fafo-learning"), "/blogs/fafo-learning");
   });
 
-  test("contains exactly the 6 curated posts", () => {
+  test("contains exactly the 7 curated posts", () => {
     const posts = getAllBlogs();
-    assert.equal(posts.length, 6);
+    assert.equal(posts.length, 7);
     assert.ok(posts.every((p) => p.slug && p.title && p.dateISO));
   });
 

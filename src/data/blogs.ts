@@ -4,6 +4,7 @@ import { post as chmod777Linux } from "./blog-posts/chmod-777-linux";
 import { post as learnedHtmlCssJs } from "./blog-posts/learned-html-css-js-three-times";
 import { post as dockerIsNotAVm } from "./blog-posts/docker-is-not-a-vm";
 import { post as fromRestToMcp } from "./blog-posts/from-rest-to-mcp";
+import { post as goEp01Foundations } from "./blog-posts/go-ep01-foundations";
 
 export type BlogHeading = {
   id: string;
@@ -30,6 +31,7 @@ export type BlogPost = {
 export type Blog = Omit<BlogPost, "html" | "headings">;
 
 const ALL_POSTS: BlogPost[] = [
+  goEp01Foundations,
   dockerIsNotAVm,
   learnedHtmlCssJs,
   chmod777Linux,
