@@ -14,8 +14,8 @@ export const post: BlogPost = {
     "programming",
     "software-development"
   ],
-  "coverImage": null,
-  "coverAlt": "Cover for GO EP.01 Foundations",
+  "coverImage": "/blogs/go-ep01-foundations/cover.png",
+  "coverAlt": "Cover for GO EP.01 Foundations — Hello world printed. Nothing learned yet.",
   "mediumUrl": "",
   "headings": [
     {
