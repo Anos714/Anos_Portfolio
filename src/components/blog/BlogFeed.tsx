@@ -245,14 +245,14 @@ export function BlogFeed({ posts }: { posts: Blog[] }) {
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="pointer-events-none absolute left-1/2 top-[calc(100%-0.25rem)] z-30 hidden w-[320px] -translate-x-1/3 overflow-hidden rounded-xl border border-neutral-200/90 bg-white shadow-2xl shadow-black/30 dark:border-neutral-700/80 dark:bg-neutral-900 sm:block"
                     >
-                      <div className="relative aspect-[16/9] w-full">
+                      <div className="relative aspect-[16/9] w-full bg-white">
                         <Image
                           src={post.coverImage}
                           alt={post.coverAlt}
                           fill
                           unoptimized
                           sizes="320px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </div>
                     </motion.div>
