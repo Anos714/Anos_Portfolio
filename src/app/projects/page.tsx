@@ -33,7 +33,7 @@ export default function ProjectsPage() {
             </header>
           </Reveal>
 
-          <ProjectsFeed projects={projects} showFilters />
+          <ProjectsFeed projects={projects} />
 
           <div className="my-12 w-full shrink-0">
             <DottedDivider />
