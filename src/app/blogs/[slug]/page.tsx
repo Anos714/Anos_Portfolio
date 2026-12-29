@@ -108,15 +108,16 @@ export default async function BlogPostPage({
 
         <article id="article-content">
           {post.coverImage && (
-            <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-neutral-200/80 bg-white dark:border-neutral-800">
+            <div className="mb-8 w-full overflow-hidden rounded-xl border border-neutral-200/80 dark:border-neutral-800">
               <Image
                 src={post.coverImage}
                 alt={post.coverAlt}
-                fill
+                width={1024}
+                height={576}
                 priority
                 unoptimized
                 sizes="(max-width: 672px) 100vw, 640px"
-                className="object-contain"
+                className="block h-auto w-full"
               />
             </div>
           )}
