@@ -6,6 +6,8 @@ import { post as dockerIsNotAVm } from "./blog-posts/docker-is-not-a-vm";
 import { post as fromRestToMcp } from "./blog-posts/from-rest-to-mcp";
 import { post as goEp01Foundations } from "./blog-posts/go-ep01-foundations";
 import { post as goEp02DataStructures } from "./blog-posts/go-ep02-data-structures";
+import { post as kubernetesPart1 } from "./blog-posts/kubernetes-part-1";
+import { post as kubernetesPart2 } from "./blog-posts/kubernetes-part-2";
 
 export type BlogHeading = {
   id: string;
@@ -32,6 +34,8 @@ export type BlogPost = {
 export type Blog = Omit<BlogPost, "html" | "headings">;
 
 const ALL_POSTS: BlogPost[] = [
+  kubernetesPart2,
+  kubernetesPart1,
   goEp02DataStructures,
   goEp01Foundations,
   dockerIsNotAVm,
