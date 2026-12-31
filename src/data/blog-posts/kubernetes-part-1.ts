@@ -15,7 +15,7 @@ export const post: BlogPost = {
     "cloud-computing",
     "software-development"
   ],
-  "coverImage": "/blogs/kubernetes-part-1/cover.png",
+  "coverImage": "/blogs/kubernetes-part-1/cover.jpg",
   "coverAlt": "Kubernetes for DevOps: Docker was the room, this is the building manager",
   "mediumUrl": "",
   "headings": [
